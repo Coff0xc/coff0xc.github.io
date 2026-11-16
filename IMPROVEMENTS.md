@@ -1,81 +1,81 @@
-# 项目改进说明
+# Project Improvements
 
-## 改进概览
+## Improvements Overview
 
-本次更新实现了三个关键功能改进：
+This update implements three key feature improvements:
 
-### 1. 管理后台权限审计日志
+### 1. Admin Audit Log
 
-**问题：** 管理后台 (`/admin/`) 缺少操作审计，无法追踪谁在何时做了什么操作。
+**Problem:** The admin panel (`/admin/`) had no audit trail for operations, so there was no way to track who did what and when.
 
-**解决方案：**
-- 添加本地审计日志系统，记录所有关键操作
-- 日志存储在 `localStorage` 中（键：`coff0xcblog_admin_audit`）
-- 保留最近 100 条记录，自动清理旧记录
+**Solution:**
+- Added a local audit log system that records all key operations
+- Logs are stored in `localStorage` (key: `coff0xcblog_admin_audit`)
+- Keeps the most recent 100 entries and automatically prunes older ones
 
-**记录的操作：**
-- 🔑 **登录** - Token 保存时记录（包含验证的 GitHub 用户名）
-- 📝 **发布** - 新文章发布时记录
-- ✏️ **更新** - 现有文章更新时记录
-- 🗑️ **清除令牌** - Token 被清除时记录
+**Operations recorded:**
+- 🔑 **Login** - recorded when a token is saved (includes the verified GitHub username)
+- 📝 **Publish** - recorded when a new article is published
+- ✏️ **Update** - recorded when an existing article is updated
+- 🗑️ **Clear token** - recorded when a token is cleared
 
-**UI 特性：**
-- 显示时间戳（本地化为中文格式）
-- 显示操作类型和详细信息
-- 显示操作用户（如果可获取）
-- 可手动清除所有日志（带确认提示）
+**UI features:**
+- Shows timestamps (localized to Chinese format)
+- Shows the operation type and details
+- Shows the acting user (when available)
+- All logs can be cleared manually (with a confirmation prompt)
 
-**文件变更：**
-- `src/scripts/admin.client.ts` - 添加审计逻辑
-- `src/pages/admin/index.astro` - 添加审计日志 UI
-- `src/styles/global.css` - 添加审计日志样式
-
----
-
-### 2. 技能页详情查看（抽屉/侧边栏）
-
-**问题：** 技能页显示 18 个技能，描述很长且难以阅读。如果每个技能都跳转到单独页面会很麻烦。
-
-**解决方案：**
-- 实现侧边抽屉 (drawer) 组件，点击技能行即可查看完整详情
-- 无需页面跳转，体验流畅
-- 支持多种关闭方式（关闭按钮、点击遮罩、ESC 键）
-
-**功能特性：**
-- **点击任意技能行** → 从右侧滑出抽屉
-- 显示完整描述（列表中会截断到 150 字符）
-- 显示所有能力领域标签
-- 显示安全边界标记（Security Boundary / General）
-- 平滑动画过渡
-- 响应式设计（移动端占 90% 宽度）
-
-**交互方式：**
-1. 点击技能行 → 打开抽屉
-2. 点击 `×` 按钮 → 关闭
-3. 点击遮罩层 → 关闭
-4. 按 `ESC` 键 → 关闭
-
-**文件变更：**
-- `src/pages/skills/index.astro` - 添加抽屉 HTML 和数据绑定
-- `src/scripts/skills.client.ts` - 新建交互逻辑
-- `src/styles/global.css` - 添加抽屉样式
+**Files changed:**
+- `src/scripts/admin.client.ts` - added audit logic
+- `src/pages/admin/index.astro` - added audit log UI
+- `src/styles/global.css` - added audit log styles
 
 ---
 
-## 技术细节
+### 2. Skills Page Detail View (Drawer / Sidebar)
 
-### 审计日志数据结构
+**Problem:** The Skills page shows 18 skills with long descriptions that are hard to read. Jumping to a separate page for each skill would be tedious.
+
+**Solution:**
+- Implemented a side drawer component — click a skill row to see its full details
+- No page navigation needed, so the experience stays smooth
+- Supports several ways to close it (close button, clicking the overlay, ESC key)
+
+**Features:**
+- **Click any skill row** → drawer slides in from the right
+- Shows the full description (truncated to 150 characters in the list)
+- Shows all capability domain tags
+- Shows the security boundary marker (Security Boundary / General)
+- Smooth animated transition
+- Responsive design (90% width on mobile)
+
+**Interactions:**
+1. Click a skill row → drawer opens
+2. Click the `×` button → closes
+3. Click the overlay → closes
+4. Press `ESC` → closes
+
+**Files changed:**
+- `src/pages/skills/index.astro` - added drawer HTML and data binding
+- `src/scripts/skills.client.ts` - new interaction logic
+- `src/styles/global.css` - added drawer styles
+
+---
+
+## Technical Details
+
+### Audit Log Data Structure
 
 ```typescript
 interface AuditEntry {
-  timestamp: string;        // ISO 8601 格式
+  timestamp: string;        // ISO 8601 format
   action: 'login' | 'publish' | 'update' | 'token_clear';
-  details: string;          // 操作详情
-  username?: string;        // GitHub 用户名（如果可获取）
+  details: string;          // Operation details
+  username?: string;        // GitHub username (when available)
 }
 ```
 
-### 技能数据结构
+### Skill Data Structure
 
 ```typescript
 interface Skill {
@@ -88,69 +88,69 @@ interface Skill {
 
 ---
 
-## 样式设计原则
+## Design Principles
 
-- **保持一致性** - 遵循现有设计系统（配色、字体、间距）
-- **无 AI 视觉陈词** - 避免通用 AI 设计风格，保持专业克制
-- **可访问性** - 支持键盘导航、焦点状态
-- **性能优先** - CSS 动画使用 `transform` 而非 `left/right`
-- **响应式** - 移动端适配
-
----
-
-## 使用说明
-
-### 管理后台审计
-
-1. 访问 `/admin/`
-2. 滚动到底部查看 "审计日志 (Audit Log)" 区域
-3. 所有操作会自动记录
-4. 点击 "清除日志" 可删除所有记录
-
-### 技能页查看详情
-
-1. 访问 `/skills/`
-2. 点击任意技能行
-3. 侧边抽屉滑出，显示完整信息
-4. 通过多种方式关闭抽屉
+- **Stay consistent** - follow the existing design system (colors, fonts, spacing)
+- **No AI visual clichés** - avoid generic AI design styles, keep it professional and restrained
+- **Accessibility** - support keyboard navigation and focus states
+- **Performance first** - CSS animations use `transform` rather than `left/right`
+- **Responsive** - mobile-friendly
 
 ---
 
-## 安全考虑
+## Usage
 
-### 审计日志
-- 日志仅存储在客户端 `localStorage`
-- 不包含敏感信息（Token 值本身不记录）
-- 用户可随时清除日志
-- 不会发送到任何服务器
+### Admin Audit Log
 
-### 管理后台
-- 仍然依赖 GitHub PAT 认证
-- 无服务器端认证（静态站点限制）
-- `/admin/` 页面标记为 `noindex`，不被搜索引擎索引
-- 建议定期轮换 PAT
+1. Visit `/admin/`
+2. Scroll to the bottom to find the "Audit Log" section
+3. All operations are recorded automatically
+4. Click "Clear Log" to delete all records
+
+### Skills Page Detail View
+
+1. Visit `/skills/`
+2. Click any skill row
+3. The side drawer slides out with the full information
+4. Close it any of the ways listed above
 
 ---
 
-## 构建验证
+## Security Considerations
+
+### Audit Log
+- Logs are stored only in the client-side `localStorage`
+- They contain no sensitive information (the token value itself is never recorded)
+- The user can clear them at any time
+- They are never sent to any server
+
+### Admin Panel
+- Still relies on GitHub PAT authentication
+- No server-side authentication (a static-site limitation)
+- The `/admin/` page is marked `noindex` so search engines don't index it
+- Rotate the PAT regularly
+
+---
+
+## Build Verification
 
 ```bash
 npm run build
 ```
 
-✅ 类型检查通过  
-✅ 无错误和警告  
-✅ 所有页面成功生成
+✅ Type checking passed  
+✅ No errors or warnings  
+✅ All pages generated successfully
 
 ---
 
-## 浏览器兼容性
+## Browser Compatibility
 
 - Chrome/Edge 90+
 - Firefox 88+
 - Safari 14+
 
-需要的特性：
-- CSS `color-mix()` (审计日志不是关键功能，降级优雅)
+Features required:
+- CSS `color-mix()` (the audit log is not a critical feature, so it degrades gracefully)
 - `localStorage`
 - ES6+ JavaScript

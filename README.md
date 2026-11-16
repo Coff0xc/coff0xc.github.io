@@ -11,10 +11,10 @@ Source for [coff0xc.github.io](https://coff0xc.github.io/) — personal site and
 
 ## Features
 
-✨ **按年份浏览贡献热力图** - 支持最近三年的年份切换，左右箭头翻页导航
-- 克制的视觉设计，无过度动画
-- 统一的设计语言
-- 高性能优化（60fps+）
+✨ **Browse the contribution heatmap by year** - supports switching between the last three years, with left/right arrow pagination
+- Restrained visual design, no excessive animation
+- Unified design language
+- High-performance optimization (60fps+)
 
 ## Develop
 

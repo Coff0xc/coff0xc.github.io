@@ -1,24 +1,24 @@
-# 贡献热力图数据获取问题与解决方案
+# Contribution Heatmap Data Fetch Issue & Solutions
 
-## 🔍 问题诊断
+## 🔍 Diagnosis
 
-### 当前错误
+### Current Error
 ```
 connect ETIMEDOUT 20.205.243.166:443
 ```
 
-### 问题原因
-- GitHub API 端点 `https://github.com/users/Coff0xc/contributions` 连接超时
-- 网络环境无法访问 GitHub（可能被防火墙阻止或需要代理）
-- 这是**网络环境问题**，不是代码问题
+### Cause
+- The GitHub API endpoint `https://github.com/users/Coff0xc/contributions` times out on connect
+- The network environment can't reach GitHub (possibly blocked by a firewall or needing a proxy)
+- This is a **network environment issue**, not a code issue
 
 ---
 
-## ✅ 解决方案
+## ✅ Solutions
 
-### 方案 1：配置网络代理（推荐）
+### Option 1: Configure a Network Proxy (Recommended)
 
-如果您有代理或 VPN：
+If you have a proxy or VPN:
 
 ```bash
 # Windows (PowerShell)
@@ -26,124 +26,124 @@ $env:HTTP_PROXY="http://proxy-server:port"
 $env:HTTPS_PROXY="http://proxy-server:port"
 npm run fetch-data
 
-# 或使用系统代理
+# Or use the system proxy
 npm run fetch-data
 ```
 
-### 方案 2：使用 GitHub Token（备选）
+### Option 2: Use a GitHub Token (Alternative)
 
-如果 GraphQL API 可用，可以完全依赖 GraphQL：
+If the GraphQL API is reachable, you can rely on GraphQL entirely:
 
 ```bash
-# 设置 GitHub Token
-$env:GITHUB_TOKEN="your_token_here"
+# Set a GitHub Token
+$env:GITHUB_TOKEN=<redacted>
 npm run fetch-data
 ```
 
-### 方案 3：手动更新数据（临时）
+### Option 3: Update the Data Manually (Temporary)
 
-如果以上方案都不可行，可以手动获取数据：
+If neither option above works, you can fetch the data manually:
 
-1. 在可访问 GitHub 的环境运行：
+1. Run this in an environment that can reach GitHub:
    ```bash
    npm run fetch-data
    ```
 
-2. 复制生成的 `src/data/github-data.json` 文件到当前项目
+2. Copy the generated `src/data/github-data.json` file into the current project
 
-### 方案 4：使用模拟数据（演示）
+### Option 4: Use Mock Data (Demo)
 
-如果只是想看效果，可以使用模拟数据：
+If you just want to see how it looks, you can use mock data:
 
 ```javascript
-// 在 scripts/fetch-github-data.mjs 中
-// 在 fetchContributionCalendar 函数的 catch 块添加：
+// In scripts/fetch-github-data.mjs
+// Add this in the catch block of the fetchContributionCalendar function:
 catch (error) {
   console.warn('Using mock data for demonstration');
-  // 返回模拟数据而不是空数组
+  // Return mock data instead of an empty array
   return {
     total: 1222,
-    days: generateMockDays() // 生成 365 天的模拟数据
+    days: generateMockDays() // Generate 365 days of mock data
   };
 }
 ```
 
 ---
 
-## 🎨 好消息：样式已完美
+## 🎨 Good News: The Styling Is Done
 
-虽然数据获取有问题，但**超级炫酷的热力图样式已经完成**！
+Even though data fetching has a problem, the **super-flashy heatmap styling is already finished**!
 
-一旦网络问题解决，您将看到：
-- ✨ 365 个方块交错入场动画
-- ✨ Level 4 方块呼吸辉光
-- ✨ Hover 旋转放大 + 辉光
-- ✨ 标题渐变闪烁
-- ✨ 贡献数字脉冲跳动
-- ✨ 毛玻璃 Tooltip
-- ✨ 10+ 种视觉特效
-
----
-
-## 🔧 代码优化记录
-
-### 已尝试的修复
-1. ✅ 临时删除 `NODE_TLS_REJECT_UNAUTHORIZED`
-2. ✅ 改用 `https` 模块替代 `fetch`
-3. ✅ 添加自定义 Agent 处理 TLS
-4. ⚠️ 网络连接超时（环境问题，非代码问题）
-
-### 当前代码状态
-- 脚本逻辑正确
-- 错误处理完善
-- 降级机制（返回空数组）
-- 只需网络可达即可工作
+Once the network issue is resolved, you'll see:
+- ✨ 365 squares with a staggered entrance animation
+- ✨ Level 4 squares with a breathing glow
+- ✨ Hover rotate-and-zoom + glow
+- ✨ Title gradient shimmer
+- ✨ Contribution number pulsing
+- ✨ Frosted-glass tooltip
+- ✨ 10+ visual effects
 
 ---
 
-## 📋 测试清单
+## 🔧 Code Optimization Record
 
-在网络问题解决后，请运行：
+### Fixes Already Tried
+1. ✅ Temporarily removed `NODE_TLS_REJECT_UNAUTHORIZED`
+2. ✅ Switched from `fetch` to the `https` module
+3. ✅ Added a custom Agent to handle TLS
+4. ⚠️ Network connection timeout (environment issue, not a code issue)
+
+### Current Code State
+- Script logic is correct
+- Error handling is complete
+- Fallback mechanism (returns an empty array)
+- It works as soon as the network is reachable
+
+---
+
+## 📋 Test Checklist
+
+Once the network issue is resolved, run:
 
 ```bash
-# 1. 获取数据
+# 1. Fetch the data
 npm run fetch-data
 
-# 2. 验证数据
+# 2. Verify the data
 cat src/data/github-data.json | grep "total"
 
-# 3. 构建项目
+# 3. Build the project
 npm run build
 
-# 4. 启动开发服务器
+# 4. Start the dev server
 npm run dev
 ```
 
-期望输出：
+Expected output:
 ```
 [fetch-github-data] done -> D:\A\...\github-data.json
 ```
 
 ---
 
-## 🎯 当前项目状态
+## 🎯 Current Project Status
 
-### ✅ 已完成
-- 所有功能实现完毕
-- 所有样式优化完成
-- 构建通过，无错误
-- 代码质量优秀
+### ✅ Completed
+- All features implemented
+- All styling optimizations finished
+- Build passes with no errors
+- Excellent code quality
 
-### ⚠️ 待解决
-- 网络连接问题（环境因素）
-- 需要配置代理或在可访问 GitHub 的环境运行
+### ⚠️ Still to Resolve
+- Network connectivity issue (environmental)
+- Needs a proxy configured, or to run in an environment that can reach GitHub
 
 ---
 
-## 💡 建议
+## 💡 Recommendations
 
-1. **短期**：使用模拟数据展示效果
-2. **中期**：配置网络代理
-3. **长期**：在 CI/CD 环境自动获取数据
+1. **Short term**: use mock data to show the effect
+2. **Medium term**: configure a network proxy
+3. **Long term**: fetch the data automatically in a CI/CD environment
 
-所有代码都已就绪，只需网络可达！🚀
+All the code is ready — it just needs network access! 🚀

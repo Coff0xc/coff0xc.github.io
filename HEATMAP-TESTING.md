@@ -1,153 +1,154 @@
-# 年份热力图功能 - 使用说明
+# Year Heatmap Feature — Usage Guide
 
-## ✅ 功能已完成
+## ✅ Feature Complete
 
-贡献热力图现在支持：
-- ✅ 按自然年份显示（2026、2025、2024）
-- ✅ 左右箭头翻页切换年份
-- ✅ 默认显示 2026 年
-- ✅ 实时更新年份和贡献总数
-- ✅ 克制的动画效果（无入场动画，快速 hover）
+The contribution heatmap now supports:
+- ✅ Display by calendar year (2026, 2025, 2024)
+- ✅ Left/right arrow pagination to switch years
+- ✅ Defaults to showing 2026
+- ✅ Year and contribution total update live
+- ✅ Restrained animation (no entrance animation, fast hover)
 
-## 🎯 当前状态
+## 🎯 Current Status
 
-**开发服务器：** http://localhost:4321/coff0xcblog/
+**Dev server:** http://localhost:4321/coff0xcblog/
 
-**数据状态：**
-- 📦 使用模拟数据（因为网络无法访问 GitHub）
-- 📊 已生成 2024-2026 年共 3 年的完整数据
-- 🎲 随机生成的贡献数（模拟真实场景）
+**Data status:**
+- 📦 Using mock data (because the network can't reach GitHub)
+- 📊 Full data generated for 3 years, 2024–2026
+- 🎲 Randomly generated contribution counts (simulating a real scenario)
 
-## 🚀 如何测试
+## 🚀 How to Test
 
-### 1. **刷新浏览器**
-访问开发服务器并刷新页面：http://localhost:4321/coff0xcblog/
+### 1. **Refresh the Browser**
+Visit the dev server and refresh the page: http://localhost:4321/coff0xcblog/
 
-### 2. **操作年份切换**
-- 默认显示 **2026 年**
-- 点击 **左箭头 ◀** 切换到 2025 年
-- 点击 **右箭头 ▶** 返回 2026 年
-- 继续点击左箭头可以查看 2024 年
+### 2. **Switch Years**
+- Defaults to showing **2026**
+- Click the **left arrow ◀** to switch to 2025
+- Click the **right arrow ▶** to go back to 2026
+- Keep clicking the left arrow to view 2024
 
-### 3. **查看控制台日志**
-打开浏览器开发者工具（F12），查看控制台：
+### 3. **Check the Console Logs**
+Open the browser developer tools (F12) and check the console:
 ```
 Heatmap initialized with years: [2026, 2025, 2024] currentIndex: 0
 Display updated: {year: 2026, total: 1921, ...}
 ```
 
-点击按钮时会看到：
+Clicking a button will show:
 ```
 Prev button clicked, currentIndex: 0
 Display updated: {year: 2025, total: 1702, ...}
 ```
 
-## 🔧 网络问题解决方案
+## 🔧 Network Issue Workarounds
 
-由于当前网络无法访问 GitHub（`ETIMEDOUT`），提供了两种方案：
+Since the current network can't reach GitHub (`ETIMEDOUT`), there are two options:
 
-### 方案 A：使用模拟数据（当前方案）
+### Option A: Use Mock Data (Current Option)
 
 ```bash
-# 生成模拟数据
+# Generate mock data
 node scripts/generate-mock-calendar.js
 
-# 构建（跳过 fetch-data）
+# Build (skipping fetch-data)
 npx astro build
 
-# 或开发服务器
+# Or the dev server
 npx astro dev
 ```
 
-### 方案 B：配置代理访问 GitHub
+### Option B: Configure a Proxy to Reach GitHub
 
-如果有代理，修改环境变量：
+If you have a proxy, set the environment variables:
+
 ```bash
 # Windows PowerShell
 $env:HTTPS_PROXY="http://your-proxy:port"
 npm run fetch-data
 
-# 或在 .env 文件中添加
+# Or add it to a .env file
 HTTPS_PROXY=http://your-proxy:port
 ```
 
-## 📂 相关文件
+## 📂 Related Files
 
-### 数据文件
-- `src/data/github-data.json` - 包含 3 年的贡献数据
+### Data File
+- `src/data/github-data.json` - contains 3 years of contribution data
 
-### 脚本
-- `scripts/generate-mock-calendar.js` - 生成模拟数据
-- `scripts/fetch-github-data.mjs` - 从 GitHub 获取真实数据
+### Scripts
+- `scripts/generate-mock-calendar.js` - generates mock data
+- `scripts/fetch-github-data.mjs` - fetches real data from GitHub
 
-### 组件
-- `src/components/ContributionHeatmap.astro` - 热力图组件
-- `src/scripts/heatmap.client.ts` - 客户端交互逻辑
+### Components
+- `src/components/ContributionHeatmap.astro` - heatmap component
+- `src/scripts/heatmap.client.ts` - client-side interaction logic
 
-### 样式
-- `src/styles/global.css` - 热力图样式（`.heatmap-*` 类）
+### Styles
+- `src/styles/global.css` - heatmap styles (`.heatmap-*` classes)
 
-## 🎨 UI 功能
+## 🎨 UI Features
 
-### 导航控件
+### Navigation Controls
 ```
 ◀  2026  1,921 contributions  ▶
 ```
 
-- **左箭头（◀）** - 查看上一年
-- **右箭头（▶）** - 查看下一年
-- **年份显示** - 当前查看的年份
-- **贡献总数** - 该年度的总贡献数
+- **Left arrow (◀)** - view the previous year
+- **Right arrow (▶)** - view the next year
+- **Year display** - the year currently being viewed
+- **Contribution total** - that year's total contribution count
 
-### 热力图
-- **365/366 个方块** - 代表全年每一天
-- **5 级颜色** - Level 0-4（无贡献到高贡献）
-- **Hover 提示** - 显示日期和具体贡献数
-- **月份标签** - 顶部显示月份
+### Heatmap
+- **365/366 squares** - one for each day of the year
+- **5 color levels** - Level 0–4 (no contributions to high contributions)
+- **Hover tooltip** - shows the date and exact contribution count
+- **Month labels** - months shown at the top
 
-### 按钮状态
-- 在 2026 年时，右箭头禁用
-- 在 2024 年时，左箭头禁用
-- 禁用按钮半透明显示
+### Button States
+- On 2026, the right arrow is disabled
+- On 2024, the left arrow is disabled
+- Disabled buttons show semi-transparent
 
-## 🐛 故障排查
+## 🐛 Troubleshooting
 
-### 问题 1：按钮点击无响应
+### Problem 1: Button Clicks Do Nothing
 
-**检查控制台：**
+**Check the console:**
 ```javascript
-// 应该看到初始化日志
+// You should see the init log
 Heatmap initialized with years: [2026, 2025, 2024]
 
-// 点击按钮应该看到
+// Clicking a button should show
 Prev button clicked, currentIndex: 0
 ```
 
-**如果没有日志：**
-1. 检查脚本是否加载：`<script> import '../scripts/heatmap.client.ts'; </script>`
-2. 清除浏览器缓存并刷新
-3. 检查元素是否存在：`document.getElementById('heatmap-prev')`
+**If there are no logs:**
+1. Check whether the script loaded: `<script> import '../scripts/heatmap.client.ts'; </script>`
+2. Clear the browser cache and refresh
+3. Check that the elements exist: `document.getElementById('heatmap-prev')`
 
-### 问题 2：数据为空
+### Problem 2: Empty Data
 
 ```bash
-# 重新生成模拟数据
+# Regenerate the mock data
 node scripts/generate-mock-calendar.js
 
-# 检查数据
+# Check the data
 cat src/data/github-data.json | grep contributionCalendars -A 5
 ```
 
-### 问题 3：年份不是 2026
+### Problem 3: The Year Isn't 2026
 
-检查组件初始化逻辑：
+Check the component initialization logic:
 ```typescript
 // src/components/ContributionHeatmap.astro
 const currentYear = 2026;
 const defaultIndex = sortedCalendars.findIndex(cal => cal.year === currentYear);
 ```
 
-## 📊 数据结构
+## 📊 Data Structure
 
 ```json
 {
@@ -172,18 +173,18 @@ const defaultIndex = sortedCalendars.findIndex(cal => cal.year === currentYear);
 }
 ```
 
-## ✨ 后续优化建议
+## ✨ Suggestions for Later Optimization
 
-1. **键盘导航**：添加左右箭头键支持
-2. **URL 参数**：支持 `?year=2025` 直接跳转
-3. **动画优化**：添加年份切换时的淡入淡出
-4. **更多年份**：扩展到 5 年或更多
-5. **年份选择器**：下拉菜单快速跳转
+1. **Keyboard navigation**: add left/right arrow key support
+2. **URL parameter**: support `?year=2025` to jump straight to a year
+3. **Animation polish**: add a fade in/out when switching years
+4. **More years**: extend to 5 years or more
+5. **Year picker**: a dropdown menu to jump quickly
 
 ---
 
-**当前状态：** ✅ 功能完整，使用模拟数据运行
+**Current status:** ✅ Feature complete, running on mock data
 
-**访问地址：** http://localhost:4321/coff0xcblog/
+**Visit:** http://localhost:4321/coff0xcblog/
 
-**刷新浏览器测试年份切换功能！** 🎉
+**Refresh the browser to test year switching!** 🎉

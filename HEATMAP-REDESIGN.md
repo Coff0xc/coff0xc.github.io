@@ -1,197 +1,197 @@
-# 贡献热力图设计改进
+# Contribution Heatmap Design Improvements
 
-## 设计问题分析
+## Design Problem Analysis
 
-### 原版问题
-1. **视觉层次不清晰** - 与页面其他内容混在一起
-2. **方块太小太密集** - 11px × 11px，难以点击
-3. **颜色渐变不明显** - 使用 `color-mix` 但对比度不足
-4. **缺少交互反馈** - hover 效果简单（仅 outline）
-5. **信息密度低** - 贡献总数字体太小
-6. **无边界感** - 悬浮在页面中，缺少容器感
+### Problems with the Original
+1. **Unclear visual hierarchy** - it blended in with the rest of the page
+2. **Squares too small and dense** - 11px × 11px, hard to click
+3. **Color gradient not obvious enough** - used `color-mix` but contrast was insufficient
+4. **No interaction feedback** - hover was just an outline
+5. **Low information density** - the contribution total font was too small
+6. **No sense of boundaries** - it floated on the page with no container
 
 ---
 
-## 设计改进方案
+## Design Improvement Plan
 
-### 1. **卡片容器化**
+### 1. **Card Container**
 ```css
-/* 新增背景容器 */
+/* New background container */
 background: var(--surface);
 border: 1px solid var(--border);
 border-radius: 4px;
 padding: 28px;
 ```
-**效果：** 热力图成为独立视觉单元，层次感更强
+**Effect:** The heatmap becomes a standalone visual unit with a stronger sense of hierarchy
 
-### 2. **方块尺寸优化**
-| 元素 | 修改前 | 修改后 | 改进原因 |
+### 2. **Square Size Optimization**
+| Element | Before | After | Reason |
 |------|--------|--------|----------|
-| 方块大小 | 11×11px | 10×10px | 更精致 |
-| 网格间距 | 3px（仅行） | 3×3px（行列） | 更均匀 |
-| 圆角 | 1px | 2px | 更现代 |
-| 列宽 | 14px | 13px | 视觉更紧凑 |
+| Square size | 11×11px | 10×10px | More refined |
+| Grid gap | 3px (rows only) | 3×3px (rows and columns) | More even |
+| Border radius | 1px | 2px | More modern |
+| Column width | 14px | 13px | Visually more compact |
 
-### 3. **颜色层次重设计**
+### 3. **Color Hierarchy Redesign**
 
-**GitHub 风格五级渐变：**
+**GitHub-style five-level gradient:**
 
 ```css
-/* Level 0 - 无贡献 */
+/* Level 0 - No contributions */
 background: var(--surface);
 border: 1px solid var(--border);
 
-/* Level 1 - 少量贡献 */
+/* Level 1 - Few contributions */
 background: color-mix(25% accent + 75% surface);
 border: color-mix(35% accent + border);
 
-/* Level 2 - 中等贡献 */
+/* Level 2 - Moderate contributions */
 background: color-mix(50% accent + 50% surface);
 border: color-mix(60% accent + border);
 
-/* Level 3 - 较多贡献 */
+/* Level 3 - Many contributions */
 background: color-mix(75% accent + 25% surface);
 border: 100% accent;
 
-/* Level 4 - 大量贡献 */
+/* Level 4 - Heavy contributions */
 background: 100% accent;
 border: 100% accent;
-box-shadow: 0 0 0 1px accent(40% transparent); /* 辉光效果 */
+box-shadow: 0 0 0 1px accent(40% transparent); /* Glow effect */
 ```
 
-**关键改进：**
-- ✅ 添加边框，区分等级更清晰
-- ✅ Level 4 添加微妙辉光（高贡献日突出）
-- ✅ 渐变更平滑（25% → 50% → 75% → 100%）
+**Key improvements:**
+- ✅ Added borders, so levels are easier to tell apart
+- ✅ Level 4 gets a subtle glow (high-contribution days stand out)
+- ✅ Smoother gradient (25% → 50% → 75% → 100%)
 
-### 4. **交互体验升级**
+### 4. **Interaction Experience Upgrade**
 
-**Hover 效果：**
+**Hover effect:**
 ```css
 .heatmap-day:hover {
-    transform: scale(1.3);           /* 放大 30% */
-    border-color: var(--text);       /* 边框高亮 */
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3); /* 阴影浮起 */
-    z-index: 10;                     /* 浮于其他方块之上 */
+    transform: scale(1.3);           /* 30% larger */
+    border-color: var(--text);       /* Border highlight */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3); /* Shadow lift */
+    z-index: 10;                     /* Floats above the other squares */
 }
 ```
 
-**Tooltip 优化：**
+**Tooltip optimization:**
 ```css
-/* 从反色变为主题色 */
-background: var(--bg);    /* 原：var(--text) */
-color: var(--text);       /* 原：var(--bg) */
+/* Changed from inverted colors to theme colors */
+background: var(--bg);    /* Was: var(--text) */
+color: var(--text);       /* Was: var(--bg) */
 border: 1px solid var(--border);
 box-shadow: 0 4px 12px rgba(0,0,0,0.4);
 border-radius: 4px;
 ```
 
-### 5. **信息层级强化**
+### 5. **Information Hierarchy Strengthened**
 
-**贡献总数：**
+**Contribution total:**
 ```css
 .heatmap-total strong {
-    font-size: 20px;      /* 原：14px */
-    font-weight: 600;     /* 新增 */
+    font-size: 20px;      /* Was: 14px */
+    font-weight: 600;     /* New */
 }
 ```
 
-**标题优化：**
+**Title optimization:**
 ```css
 .heatmap-header h3 {
-    font-family: var(--font-display);  /* 原：var(--font-main) */
-    font-size: 18px;                   /* 原：14px */
+    font-family: var(--font-display);  /* Was: var(--font-main) */
+    font-size: 18px;                   /* Was: 14px */
 }
 ```
 
-### 6. **图例改进**
+### 6. **Legend Improvements**
 
 ```css
 .heatmap-legend {
-    border-top: 1px solid var(--border);  /* 新增分隔线 */
+    border-top: 1px solid var(--border);  /* New divider */
     padding-top: 16px;
     margin-top: 16px;
 }
 
 .heatmap-legend .heatmap-day:hover {
-    transform: none;      /* 禁用图例方块的 hover 动画 */
+    transform: none;      /* Disable hover animation on legend squares */
     box-shadow: none;
 }
 ```
 
 ---
 
-## 设计参考
+## Design References
 
-### GitHub 原版
-- **方块大小：** 10×10px
-- **间距：** 2px
-- **圆角：** 2px
-- **五级渐变：** 从浅到深递进式
-- **边框：** 使用边框区分等级
+### GitHub Original
+- **Square size:** 10×10px
+- **Gap:** 2px
+- **Border radius:** 2px
+- **Five-level gradient:** progressive from light to dark
+- **Borders:** used to distinguish levels
 
-### 其他优秀实现
-- **GitLab Contributions Graph** - 更大的方块（12×12px）
-- **Wakatime Heatmap** - 圆角更大（3px），视觉更柔和
-- **Sourcegraph Activity** - 添加微妙渐变和阴影
-
----
-
-## 对比效果
-
-### 修改前
-- 视觉：平淡，融入背景
-- 交互：简单 outline
-- 层次：与页面混为一体
-- 可点击性：方块偏小
-
-### 修改后
-- 视觉：独立卡片，层次分明
-- 交互：放大 + 阴影，反馈明确
-- 层次：标题更突出，信息清晰
-- 可点击性：hover 放大，更易点击
+### Other Good Implementations
+- **GitLab Contributions Graph** - larger squares (12×12px)
+- **Wakatime Heatmap** - larger border radius (3px), softer look
+- **Sourcegraph Activity** - subtle gradients and shadows added
 
 ---
 
-## 技术细节
+## Before / After Comparison
 
-### CSS 特性使用
-- `color-mix()` - 动态颜色混合（现代浏览器）
-- `transform: scale()` - GPU 加速的缩放动画
-- `box-shadow` - 多层阴影营造深度
-- `z-index` - hover 时浮于其他方块
+### Before
+- Visuals: flat, blended into the background
+- Interaction: simple outline
+- Hierarchy: merged with the page
+- Clickability: squares on the small side
 
-### 性能考虑
-- 使用 `transform` 而非 `width/height`（避免重排）
-- `transition` 仅 0.15s（快速响应）
-- `will-change` 未使用（365 个方块，避免过度优化）
+### After
+- Visuals: standalone card, clear hierarchy
+- Interaction: scale-up + shadow, clear feedback
+- Hierarchy: title stands out, information is clear
+- Clickability: hover zoom makes squares easier to click
 
 ---
 
-## 浏览器兼容性
+## Technical Details
 
-| 特性 | 兼容性 | 降级方案 |
+### CSS Features Used
+- `color-mix()` - dynamic color mixing (modern browsers)
+- `transform: scale()` - GPU-accelerated scaling animation
+- `box-shadow` - layered shadows for depth
+- `z-index` - floats above other squares on hover
+
+### Performance Considerations
+- Uses `transform` instead of `width/height` (avoids reflow)
+- `transition` only 0.15s (fast response)
+- `will-change` not used (365 squares — avoids over-optimization)
+
+---
+
+## Browser Compatibility
+
+| Feature | Compatibility | Fallback |
 |------|--------|----------|
-| `color-mix()` | Chrome 111+, Firefox 113+ | 自动降级到固定颜色 |
-| `transform` | 所有现代浏览器 | 无需降级 |
-| `box-shadow` | 所有现代浏览器 | 无需降级 |
-| `border-radius` | 所有现代浏览器 | 无需降级 |
+| `color-mix()` | Chrome 111+, Firefox 113+ | Falls back to fixed colors automatically |
+| `transform` | All modern browsers | No fallback needed |
+| `box-shadow` | All modern browsers | No fallback needed |
+| `border-radius` | All modern browsers | No fallback needed |
 
 ---
 
-## 用户体验提升
+## User Experience Improvements
 
-1. **更清晰的视觉层次** - 卡片化设计让热力图成为独立模块
-2. **更好的交互反馈** - hover 放大 + 阴影，点击目标更明确
-3. **更直观的信息呈现** - 大号贡献总数，一目了然
-4. **更优雅的细节** - 圆角、间距、渐变都更精致
-5. **更符合现代审美** - 参考 GitHub 最新设计规范
+1. **Clearer visual hierarchy** - the card design makes the heatmap a standalone module
+2. **Better interaction feedback** - hover zoom + shadow makes click targets clearer
+3. **More intuitive information presentation** - large contribution total, readable at a glance
+4. **More elegant details** - border radius, spacing, and gradients are all more refined
+5. **More in line with modern aesthetics** - follows GitHub's latest design guidelines
 
 ---
 
-## 开发服务器
+## Dev Server
 
-刷新浏览器查看新版热力图：
+Refresh the browser to see the new heatmap:
 **http://localhost:4321/coff0xcblog/**
 
-滚动到 "贡献热力图" 区域查看效果 🎨
+Scroll to the "Contribution Heatmap" section to see it 🎨

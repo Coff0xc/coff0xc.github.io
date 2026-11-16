@@ -1,68 +1,68 @@
-# 贡献热力图 - 按年份浏览功能
+# Contribution Heatmap — Browse by Year
 
-## 🎯 功能概述
+## 🎯 Feature Overview
 
-热力图现在支持按**自然年份**显示，而不是"过去 365 天"，并提供**翻页功能**查看不同年份的贡献数据。
+The heatmap now displays by **calendar year** instead of "the past 365 days", and provides **pagination** to view contribution data for different years.
 
-## ✨ 主要改进
+## ✨ Key Improvements
 
-### 1. **按年份组织数据**
-- ✅ 显示完整自然年（2026、2025、2024 等）
-- ✅ 自动获取最近 3 年的数据
-- ✅ 每个年份独立存储和显示
+### 1. **Data Organized by Year**
+- ✅ Shows complete calendar years (2026, 2025, 2024, etc.)
+- ✅ Automatically fetches data for the most recent 3 years
+- ✅ Each year is stored and displayed independently
 
-### 2. **翻页导航**
-- ✅ 左右箭头按钮切换年份
-- ✅ 显示当前年份和该年度总贡献数
-- ✅ 到达边界时按钮自动禁用
-- ✅ 默认显示最新年份
+### 2. **Pagination Navigation**
+- ✅ Left/right arrow buttons to switch years
+- ✅ Shows the current year and that year's total contribution count
+- ✅ Buttons automatically disable at the boundaries
+- ✅ Defaults to the latest year
 
-### 3. **克制的视觉设计**
-- ✅ 移除所有入场动画（直接显示）
-- ✅ 简化 hover 效果（scale 1.25，无旋转）
-- ✅ 移除 tooltip 弹出动画
-- ✅ 统一的卡片风格（与其他模块一致）
-- ✅ 快速过渡（0.12s ease-out）
+### 3. **Restrained Visual Design**
+- ✅ Removed all entrance animations (renders directly)
+- ✅ Simplified hover effect (scale 1.25, no rotation)
+- ✅ Removed the tooltip pop-in animation
+- ✅ Unified card style (consistent with the other modules)
+- ✅ Fast transitions (0.12s ease-out)
 
-## 📂 修改的文件
+## 📂 Files Changed
 
-### 1. **数据获取脚本**
+### 1. **Data Fetch Script**
 `scripts/fetch-github-data.mjs`
-- 新增 `fetchContributionCalendarForYear(year)` - 获取指定年份数据
-- 新增 `fetchContributionCalendars()` - 并行获取多个年份
-- 修改数据结构：`contributionCalendar` → `contributionCalendars[]`
+- Added `fetchContributionCalendarForYear(year)` - fetches data for a given year
+- Added `fetchContributionCalendars()` - fetches multiple years in parallel
+- Changed the data structure: `contributionCalendar` → `contributionCalendars[]`
 
-### 2. **组件更新**
+### 2. **Component Updates**
 `src/components/ContributionHeatmap.astro`
-- 接收 `calendars[]` 数组而不是单个日历
-- 渲染多个年份数据（默认隐藏，通过 `.active` 类显示当前年份）
-- 添加年份导航控件（上一年/下一年按钮）
+- Takes a `calendars[]` array instead of a single calendar
+- Renders multiple years of data (hidden by default, the current year shown via the `.active` class)
+- Added year navigation controls (previous-year / next-year buttons)
 
 `src/components/ActivitySection.astro`
-- 更新 Props 接口，接收 `calendars` 数组
-- 传递给 ContributionHeatmap
+- Updated the Props interface to take a `calendars` array
+- Passes it to ContributionHeatmap
 
 `src/pages/index.astro`
-- 更新数据传递：`contributionCalendars` 而不是单独的 `days/monthLabels/total`
+- Updated the data passed down: `contributionCalendars` instead of separate `days/monthLabels/total`
 
-### 3. **客户端脚本**
-`src/scripts/heatmap.client.ts` (新建)
-- 年份切换逻辑
-- 按钮状态管理（禁用/启用）
-- Tooltip 显示逻辑
-- 国际化支持（中英文切换）
+### 3. **Client Script**
+`src/scripts/heatmap.client.ts` (new)
+- Year-switching logic
+- Button state management (disabled/enabled)
+- Tooltip display logic
+- i18n support (Chinese/English switching)
 
-### 4. **样式更新**
+### 4. **Style Updates**
 `src/styles/global.css`
-- 新增 `.heatmap-controls` - 导航控件容器
-- 新增 `.heatmap-nav-btn` - 箭头按钮样式
-- 新增 `.heatmap-year-display` - 年份和总数显示
-- 新增 `.heatmap-container` - 年份数据容器
-- 新增 `.heatmap-year-data` - 单个年份数据（默认隐藏，`.active` 显示）
-- 移除所有动画效果（`animation`, `@keyframes`）
-- 简化过渡效果
+- Added `.heatmap-controls` - navigation control container
+- Added `.heatmap-nav-btn` - arrow button styles
+- Added `.heatmap-year-display` - year and total display
+- Added `.heatmap-container` - year data container
+- Added `.heatmap-year-data` - a single year's data (hidden by default, `.active` shows it)
+- Removed all animation effects (`animation`, `@keyframes`)
+- Simplified transition effects
 
-## 🎨 UI 设计
+## 🎨 UI Design
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -84,21 +84,21 @@
 └─────────────────────────────────────────────────────┘
 ```
 
-## 🚀 使用方式
+## 🚀 How to Use
 
-### 用户操作
-1. **查看当前年份** - 默认显示最新年份（2026）
-2. **切换到上一年** - 点击左箭头 ◀
-3. **切换到下一年** - 点击右箭头 ▶
-4. **查看详细数据** - Hover 方块显示日期和贡献数
+### User Actions
+1. **View the current year** - defaults to the latest year (2026)
+2. **Switch to the previous year** - click the left arrow ◀
+3. **Switch to the next year** - click the right arrow ▶
+4. **View detailed data** - hover a square to see the date and contribution count
 
-### 自动行为
-- 首次加载显示最新年份
-- 到达最早/最晚年份时箭头按钮禁用
-- 切换年份时平滑淡入淡出（0.3s）
-- 贡献总数实时更新
+### Automatic Behavior
+- First load shows the latest year
+- Arrow buttons disable when the earliest/latest year is reached
+- Smooth fade in/out when switching years (0.3s)
+- Contribution total updates live
 
-## 📊 数据结构
+## 📊 Data Structure
 
 ### GitHub Data JSON
 ```json
@@ -124,68 +124,68 @@
 }
 ```
 
-## ⚡ 性能优化
+## ⚡ Performance Optimization
 
-### 1. **移除动画开销**
-- ❌ 365 个方块入场动画（原 ~2.6 秒）
-- ❌ 持续呼吸/脉冲动画（持续 CPU 占用）
-- ❌ Tooltip 弹出动画
-- ✅ 仅保留必要的 hover 放大（0.12s）
+### 1. **Removed Animation Overhead**
+- ❌ 365-square entrance animation (was ~2.6 seconds)
+- ❌ Continuous breathing/pulse animations (ongoing CPU use)
+- ❌ Tooltip pop-in animation
+- ✅ Only the essential hover zoom remains (0.12s)
 
-### 2. **高效切换**
-- 使用 CSS `display: none` 隐藏非活动年份
-- 仅对活动年份应用 `opacity` 过渡
-- 避免重排（reflow），仅触发重绘（repaint）
+### 2. **Efficient Switching**
+- Uses CSS `display: none` to hide inactive years
+- Applies the `opacity` transition only to the active year
+- Avoids reflow, triggers only repaint
 
-### 3. **按需加载**
-- 仅获取最近 3 年数据（可配置）
-- 使用 `Promise.allSettled` 并行获取
-- 单个年份失败不影响其他年份
+### 3. **On-Demand Loading**
+- Fetches only the most recent 3 years of data (configurable)
+- Fetches in parallel with `Promise.allSettled`
+- One year failing doesn't affect the others
 
-## 🔧 配置选项
+## 🔧 Configuration Options
 
-### 获取更多年份
-编辑 `scripts/fetch-github-data.mjs:165`：
+### Fetch More Years
+Edit `scripts/fetch-github-data.mjs:165`:
 ```javascript
-const years = [currentYear, currentYear - 1, currentYear - 2]; // 改为 4 年
+const years = [currentYear, currentYear - 1, currentYear - 2]; // Change to 4 years
 ```
 
-### 修改默认显示年份
-修改 `src/components/ContributionHeatmap.astro:67`：
+### Change the Default Display Year
+Modify `src/components/ContributionHeatmap.astro:67`:
 ```astro
 {sortedCalendars.map((cal, index) => {
-    // index === 0 显示最新，index === sortedCalendars.length - 1 显示最早
-    const isDefault = index === 0; // 改为其他逻辑
+    // index === 0 shows the latest, index === sortedCalendars.length - 1 shows the earliest
+    const isDefault = index === 0; // Change to other logic
 })}
 ```
 
-## 🎯 对比：改进前后
+## 🎯 Comparison: Before vs. After
 
-| 特性 | 改进前 | 改进后 |
+| Feature | Before | After |
 |------|--------|--------|
-| 时间范围 | 过去 365 天（滚动窗口） | 完整自然年（2026、2025 等） |
-| 导航方式 | 无，只能看一个时间段 | 左右箭头翻页 |
-| 入场动画 | 365 个方块交错入场（~2.6s） | 无动画，直接显示 |
-| Hover 效果 | scale(1.4) | scale(1.25) |
-| Tooltip | 弹出动画（0.15s） | 即时显示 |
-| 数据更新 | 每次构建重新获取 | 多年份一次性获取 |
-| 视觉风格 | 装饰性（渐变、阴影、光晕） | 克制简洁（统一设计语言） |
+| Time range | Past 365 days (rolling window) | Complete calendar years (2026, 2025, etc.) |
+| Navigation | None, only one time period viewable | Left/right arrow pagination |
+| Entrance animation | 365 squares staggered in (~2.6s) | No animation, renders directly |
+| Hover effect | scale(1.4) | scale(1.25) |
+| Tooltip | Pop-in animation (0.15s) | Shows instantly |
+| Data updates | Refetched on every build | Multiple years fetched in one pass |
+| Visual style | Decorative (gradients, shadows, glow) | Restrained and clean (unified design language) |
 
-## ✅ 完成状态
+## ✅ Completion Status
 
-- ✅ 按年份获取数据
-- ✅ 多年份存储结构
-- ✅ 翻页 UI 组件
-- ✅ 客户端切换逻辑
-- ✅ 移除所有入场动画
-- ✅ 简化 hover 效果
-- ✅ 统一视觉风格
-- ✅ TypeScript 类型安全
-- ✅ 响应式设计
-- ✅ 国际化支持
+- ✅ Year-based data fetching
+- ✅ Multi-year storage structure
+- ✅ Pagination UI component
+- ✅ Client-side switching logic
+- ✅ All entrance animations removed
+- ✅ Hover effect simplified
+- ✅ Visual style unified
+- ✅ TypeScript type safety
+- ✅ Responsive design
+- ✅ i18n support
 
 ---
 
-**访问地址：** http://localhost:4321/coff0xcblog/
+**Visit:** http://localhost:4321/coff0xcblog/
 
-刷新浏览器即可看到新的按年份浏览功能！
+Refresh the browser to see the new browse-by-year feature!
