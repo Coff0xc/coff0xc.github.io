@@ -15,40 +15,59 @@ import { execFileSync } from 'node:child_process';
 const USERNAME = 'Coff0xc';
 const OUT_PATH = fileURLToPath(new URL('../src/data/github-data.json', import.meta.url));
 
-// Prefer a locally authenticated `gh` CLI over env vars: `gh auth token`
-// is actively validated/refreshed by gh's own auth store, so it sidesteps
-// a stale or wrong-scope GITHUB_TOKEN sitting in the shell environment
-// (common on dev machines that also use gh for other tools). Falls back to
-// env vars for CI, where gh isn't set up but secrets.GITHUB_TOKEN is.
-function resolveToken() {
+// Pick the first credential GitHub accepts: env token, then the gh keyring.
+// A stale keyring token used to win and the build wrote an empty snapshot.
+function ghToken() {
   try {
-    // `gh auth token` itself prioritizes GITHUB_TOKEN/GH_TOKEN env vars over
-    // its keyring-stored credential when they're set — so a stale one in the
-    // environment would just get echoed straight back. Clear them for this
-    // one child process so gh falls back to its actual stored auth.
-    const token = execFileSync('gh', ['auth', 'token'], {
+    // `gh auth token` prefers GITHUB_TOKEN/GH_TOKEN when they are set, so clear
+    // them here and read the keyring credential as its own candidate.
+    return execFileSync('gh', ['auth', 'token'], {
       encoding: 'utf-8',
       stdio: ['ignore', 'pipe', 'ignore'],
       env: { ...process.env, GITHUB_TOKEN: '', GH_TOKEN: '' },
     }).trim();
-    if (token) return token;
   } catch {
-    // gh not installed, or not authenticated — fall through.
+    return '';
   }
-  return process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 }
 
-const TOKEN = resolveToken();
+async function tokenWorks(token) {
+  if (!token) return false;
+  const res = await fetch('https://api.github.com/rate_limit', {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'User-Agent': 'coff0xcblog-data-fetch',
+    },
+  });
+  return res.ok;
+}
+
+// A stale keyring token must not beat a working env token, and a stale env
+// token must not beat an empty unauthenticated request. Use the first
+// candidate GitHub accepts.
+async function resolveToken() {
+  const candidates = [process.env.GH_TOKEN, process.env.GITHUB_TOKEN, ghToken()];
+  const seen = new Set();
+  for (const candidate of candidates) {
+    if (!candidate || seen.has(candidate)) continue;
+    seen.add(candidate);
+    if (await tokenWorks(candidate)) return candidate;
+  }
+  return '';
+}
+
+const TOKEN = await resolveToken();
 
 // Used only if the GraphQL pinned-items query is unavailable (no token, or
-// insufficient scope) — snapshot of the real pinned repos as of 2026-07-28.
+// insufficient scope). Order matches the public product line.
 const PINNED_FALLBACK = [
   'AutoRedTeam-Orchestrator',
   'Github-API-scan',
   'catchclaw',
   'LLM-Security-Assessment-Framework',
-  'coffee-skill',
-  'vero',
+  'cofflab',
+  'agentharbor',
 ];
 
 function restHeaders() {
@@ -59,7 +78,7 @@ function restHeaders() {
 
 async function fetchJSON(url) {
   const res = await fetch(url, { headers: restHeaders() });
-  if (res.status === 401 && TOKEN) {
+  if ((res.status === 401 || res.status === 403) && TOKEN) {
     // A token is set but GitHub rejected it (stale/invalid env var, wrong
     // scope, etc). These are public read endpoints — retry fully
     // unauthenticated rather than failing the whole build over a bad token.
@@ -307,6 +326,12 @@ async function main() {
       monthLabels: monthLabels(cal.days),
     })),
   };
+
+  if (!projects.length && warnings.some((w) => w.startsWith('repos fetch failed'))) {
+    console.error('[fetch-github-data] refused to replace the snapshot with an empty project list');
+    process.exitCode = 1;
+    return;
+  }
 
   await mkdir(dirname(OUT_PATH), { recursive: true });
   await writeFile(OUT_PATH, JSON.stringify(data, null, 2));

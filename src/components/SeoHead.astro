@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = 'COFF0XC - Security Engineer | Red Team Automation & LLM Security',
-  description = 'COFF0XC - Security Researcher | Red Team Automation, LLM Security, Kernel Internals',
+  title = 'COFF0XC - Security Researcher | Agent, MCP, and Tool Security',
+  description = 'Security researcher working on LLM and agent security, MCP and tool security, and evidence from authorized tests.',
   path = '',
 } = Astro.props;
 
@@ -23,18 +23,17 @@ const structuredData = {
   jobTitle: 'Security Engineer',
   sameAs: ['https://github.com/Coff0xc'],
   knowsAbout: [
-    'Red Team Automation',
     'LLM Security',
-    'Penetration Testing',
-    'Kernel Internals',
-    'Offensive Security',
+    'Agent Security',
+    'MCP Security',
+    'Authorized Security Testing',
   ],
 };
 ---
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content={description} />
-<meta name="keywords" content="security engineer, red team, penetration testing, LLM security, offensive security" />
+<meta name="keywords" content="security researcher, LLM security, agent security, MCP security, authorized testing" />
 <meta name="author" content="COFF0XC" />
 
 <meta property="og:title" content={title} />

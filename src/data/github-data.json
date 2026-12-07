@@ -1,72 +1,72 @@
 {
-  "generatedAt": "2026-07-28T10:31:44.493Z",
+  "generatedAt": "2026-12-07T07:20:18.991Z",
   "warnings": [],
   "stats": {
-    "repos": 13,
-    "followers": 55,
-    "stars": 435
+    "repos": 10,
+    "followers": 150,
+    "stars": 494
   },
   "activity": {
-    "totalContributions": 1249,
-    "commits": 1146,
-    "pullRequests": 4,
-    "issues": 0,
-    "repositoriesContributedTo": 13
+    "totalContributions": 4835,
+    "commits": 4430,
+    "pullRequests": 82,
+    "issues": 6,
+    "repositoriesContributedTo": 8
   },
   "projects": [
     {
       "name": "AutoRedTeam-Orchestrator",
-      "description": "MCP-native security automation workbench (SDK + CLI + MCP) — authorized testing + static AI/MCP attack-surface self-audit to SARIF / GitHub Code Scanning",
+      "description": "Local MCP/AI attack-surface audit and authorized-engagement evidence gate",
       "url": "https://github.com/Coff0xc/AutoRedTeam-Orchestrator",
-      "stars": 254,
-      "forks": 53,
+      "stars": 275,
+      "forks": 62,
       "language": "Python",
-      "updatedAt": "2026-07-26T16:49:14Z"
+      "updatedAt": "2026-12-07T01:01:00Z"
     },
     {
       "name": "Github-API-scan",
-      "description": "Scanner for leaked API keys on GitHub. Supports OpenAI/Claude/Gemini/Azure. Async verification + GPT-4 probing + balance checks. Rich TUI dashboard.",
+      "description": "Scan GitHub / local git for leaked AI API keys (OpenAI, Claude, Gemini, xAI, DeepSeek + 50). Pairs each key with its relay URL, checks if it still works, dashboard included.",
       "url": "https://github.com/Coff0xc/Github-API-scan",
-      "stars": 69,
-      "forks": 35,
+      "stars": 92,
+      "forks": 52,
       "language": "Python",
-      "updatedAt": "2026-07-27T11:25:35Z"
+      "updatedAt": "2026-11-30T04:48:46Z"
     },
     {
       "name": "catchclaw",
-      "description": "CatchClaw v5.3.0 — multi-platform AI Agent security assessment tool, supporting 9 major platforms including OpenClaw / Dify / FastGPT / LobeChat / NextChat / AnythingLLM / Flowise / RagFlow. 78 DAG attack chains | 78 exploit modules | ATT&CK phase mapping | multi-platform fingerprinting | Async Tokio engine | attack-graph visualization",
+      "description": "Authorized AI/LLM platform assessment in Go (MIT). Version, module count, and platform profiles are in the README. Written authorization required for every target.",
       "url": "https://github.com/Coff0xc/catchclaw",
-      "stars": 28,
-      "forks": 5,
-      "language": "Rust",
-      "updatedAt": "2026-07-02T07:02:28Z"
+      "stars": 34,
+      "forks": 8,
+      "language": "Go",
+      "updatedAt": "2026-12-07T07:17:06Z"
     },
     {
       "name": "LLM-Security-Assessment-Framework",
       "description": "FORGEDAN — An Evolutionary Framework for LLM Security Assessment | 6 Attack Methods | 18 Model Adapters | Vue 3 Dashboard | Web Security Scanning",
       "url": "https://github.com/Coff0xc/LLM-Security-Assessment-Framework",
-      "stars": 21,
-      "forks": 6,
+      "stars": 27,
+      "forks": 9,
       "language": "Python",
-      "updatedAt": "2026-07-28T08:13:12Z"
+      "updatedAt": "2026-12-07T01:01:59Z"
     },
     {
-      "name": "coffee-skill",
-      "description": "Installable Codex/AgentSkills workflow pack for dev, Agent/RAG, API/data, Office artifacts, research diagrams, and authorized security review.",
-      "url": "https://github.com/Coff0xc/coffee-skill",
-      "stars": 15,
-      "forks": 0,
+      "name": "cofflab",
+      "description": "Curated public PoCs and exploits, verified by read-only review; a growing subset is reproduced in an isolated sandbox. CVE and non-CVE entries, trilingual index.",
+      "url": "https://github.com/Coff0xc/cofflab",
+      "stars": 7,
+      "forks": 2,
       "language": "Python",
-      "updatedAt": "2026-07-23T14:07:54Z"
+      "updatedAt": "2026-12-07T01:01:53Z"
     },
     {
-      "name": "vero",
-      "description": "Evidence-Driven Autonomous Red Team Agent - The first AI penetration testing tool you can actually trust",
-      "url": "https://github.com/Coff0xc/vero",
-      "stars": 3,
-      "forks": 0,
+      "name": "agentharbor",
+      "description": "Go honeypot for HTTP, SSH, MCP and fake OpenAI APIs. Encrypted evidence, planted credentials, hub-and-node. Not an AI detector.",
+      "url": "https://github.com/Coff0xc/agentharbor",
+      "stars": 4,
+      "forks": 1,
       "language": "Go",
-      "updatedAt": "2026-07-28T09:20:11Z"
+      "updatedAt": "2026-12-04T04:27:44Z"
     }
   ],
   "projectsMeta": {

@@ -18,11 +18,11 @@ export const i18n = {
       titleAccent: '关键任务',
     },
     chain: {
-      stage1: 'AI 红队智能体',
-      stage2: 'MCP 红队',
-      stage3: 'AI 越狱',
-      stage4: '自动化渗透',
-      caption: 'AI 安全攻防研究：从 LLM 越狱到 AI Agent 自动化渗透测试',
+      stage1: '提示注入',
+      stage2: '智能体劫持',
+      stage3: 'MCP 利用',
+      stage4: '工具投毒',
+      caption: '大模型与智能体安全、MCP 与工具安全、密钥暴露，以及把发现做成第二次还能复现的证据。',
     },
     okr: {
       title: '动态',
@@ -53,13 +53,14 @@ export const i18n = {
     },
     about: {
       title: '简历及简介',
-      intro: '专注红队自动化、LLM 安全评估与内核研究的安全研究员。',
+      intro: '做大模型与智能体安全、MCP 与工具安全，以及授权测试证据链的安全研究员。',
       roles: '职业经历',
       techStack: '技术细节',
       interests: '研究方向',
       contact: '联系方式',
+      stackDesc: 'Python、Go、TypeScript',
       rolesList: ['Security Analysis', 'Security Service', 'IC Design Student'],
-      interestsDesc: '红队自动化 (Red Team Ops), 威胁情报分析, LLM 攻防, 内核安全, 硬件漏洞利用 (Embedded Exploitation)',
+      interestsDesc: '智能体安全、MCP 与工具安全、密钥暴露、可重复的测试证据',
     },
     sidebar: {
       stats: '数据统计',
@@ -68,9 +69,9 @@ export const i18n = {
       stars: '星标',
       techStack: '技术栈',
       focus: '专注领域',
-      focus1: '红队自动化',
-      focus2: 'LLM 安全',
-      focus3: '内核研究',
+      focus1: '智能体安全',
+      focus2: 'MCP 与工具',
+      focus3: '密钥与证据',
       links: '链接',
     },
     theme: {
@@ -79,7 +80,7 @@ export const i18n = {
     },
     seo: {
       title: 'COFF0XC - 安全工程',
-      description: '安全工程师 | 红队自动化、LLM 安全、内核研究',
+      description: '安全研究员 | 智能体安全、MCP 与工具安全、授权测试证据',
     },
     blog: {
       title: '博客',
@@ -130,11 +131,11 @@ export const i18n = {
       titleAccent: 'High Stakes.',
     },
     chain: {
-      stage1: 'AI Red Team Agents',
-      stage2: 'MCP Red Team',
-      stage3: 'AI Jailbreak',
-      stage4: 'Auto Pentest',
-      caption: 'AI Security R&D: From LLM jailbreaking to AI Agent-powered automated penetration testing',
+      stage1: 'Prompt injection',
+      stage2: 'Agent hijacking',
+      stage3: 'MCP exploitation',
+      stage4: 'Tool poisoning',
+      caption: 'LLM and agent security, MCP and tool security, secret exposure, and automation that turns a finding into evidence a second run can reproduce.',
     },
     okr: {
       title: 'Activity',
@@ -165,13 +166,14 @@ export const i18n = {
     },
     about: {
       title: 'About & Career',
-      intro: 'Security researcher focused on red team automation, LLM security assessment, and kernel internals.',
+      intro: 'Security researcher working on LLM and agent security, MCP and tool security, and the evidence trail around authorized tests.',
       roles: 'Experience',
       techStack: 'Technical Stack',
       interests: 'Interests',
       contact: 'Contact',
+      stackDesc: 'Python, Go, TypeScript',
       rolesList: ['Security Analysis', 'Security Service', 'IC Design Student'],
-      interestsDesc: 'Red Team Automation, Threat Intelligence, LLM Security, Kernel Internals, Hardware Exploitation',
+      interestsDesc: 'Agent security, MCP and tool security, secret exposure, repeatable test evidence',
     },
     sidebar: {
       stats: 'Quick Stats',
@@ -180,9 +182,9 @@ export const i18n = {
       stars: 'Stars',
       techStack: 'Tech Stack',
       focus: 'Focus',
-      focus1: 'Red Team Automation',
-      focus2: 'LLM Security',
-      focus3: 'Kernel Internals',
+      focus1: 'Agent security',
+      focus2: 'MCP and tools',
+      focus3: 'Secrets and evidence',
       links: 'Links',
     },
     theme: {
@@ -191,7 +193,7 @@ export const i18n = {
     },
     seo: {
       title: 'COFF0XC - Security Engineering',
-      description: 'Security Engineer | Red Team Automation, LLM Security, Kernel Internals',
+      description: 'Security researcher | Agent security, MCP and tool security, authorized-test evidence',
     },
     blog: {
       title: 'Blog',
